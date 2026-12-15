@@ -141,7 +141,7 @@ function Navbar() {
                         <Link to="/mis-compras" className="dropdown-item rounded-2" onClick={cerrarMenu}>Mis compras y reservas</Link>
                       )}
                       {(usuarioActivo.tipoUsuario === 'Administrador' || esVendedor) && (
-                        <Link to="/admin" className="dropdown-item rounded-2 fw-semibold text-vet-verde" onClick={cerrarMenu}>
+                        <Link to="/vendedor" className="dropdown-item rounded-2 fw-semibold text-vet-verde" onClick={cerrarMenu}>
                           {esVendedor ? 'Panel de ventas' : 'Panel de administración'}
                         </Link>
                       )}
