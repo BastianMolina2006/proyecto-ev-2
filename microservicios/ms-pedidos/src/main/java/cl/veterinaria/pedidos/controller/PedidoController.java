@@ -17,7 +17,7 @@ import java.util.List;
 
 @Tag(name = "Pedidos", description = "Compra de medicamentos")
 @RestController
-@RequestMapping("/api/pedidos")
+@RequestMapping("/api/v1/pedidos")
 @CrossOrigin(origins = "http://localhost:5173")
 public class PedidoController {
 
@@ -40,10 +40,16 @@ public class PedidoController {
         return service.misPedidos(jwt.getSubject());
     }
 
-    @Operation(summary = "Administrador: ver todos los pedidos")
+    @Operation(summary = "Administrador o vendedor: ver todos los pedidos")
     @GetMapping
     public List<Pedido> todos() {
         return service.todos();
+    }
+
+    @Operation(summary = "Administrador o vendedor: ver el detalle de un pedido")
+    @GetMapping("/{id}")
+    public Pedido detalle(@PathVariable Long id) {
+        return service.obtener(id);
     }
 
     @Operation(summary = "Administrador: cambiar el estado de un pedido (LISTO, ENTREGADO o CANCELADO)")

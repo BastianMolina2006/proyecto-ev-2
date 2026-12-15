@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
+// Medicamento del inventario (la clave primaria es el código, ej: ME001).
 @Data
 @Entity
 @Table(name = "medicamento")

@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
+// Servicio que ofrece la clínica (la clave primaria es el código, ej: SV001).
 @Data
 @Entity
 @Table(name = "servicio")

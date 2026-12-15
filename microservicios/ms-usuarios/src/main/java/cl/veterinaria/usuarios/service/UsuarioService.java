@@ -9,9 +9,13 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Set;
 
 @Service
 public class UsuarioService {
+
+    // Roles del sistema
+    private static final Set<String> TIPOS_VALIDOS = Set.of("Cliente", "Vendedor", "Administrador");
 
     private final UsuarioRepository repository;
     private final PasswordEncoder encoder;
@@ -45,6 +49,10 @@ public class UsuarioService {
     public Usuario actualizar(Long id, Usuario datos) {
         Usuario usuario = repository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuario no encontrado"));
+
+        if (!TIPOS_VALIDOS.contains(datos.getTipoUsuario())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El tipo de usuario debe ser Cliente, Vendedor o Administrador.");
+        }
 
         repository.findByCorreoIgnoreCase(datos.getCorreo()).ifPresent(otro -> {
             if (!otro.getId().equals(id)) {
@@ -88,6 +96,13 @@ public class UsuarioService {
         Usuario usuario = repository.findByCorreoIgnoreCase(correoLimpio)
                 .filter(u -> clave != null && encoder.matches(clave, u.getClave()))
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Credenciales inválidas."));
+        return new LoginResponse(jwtService.generarToken(usuario), usuario);
+    }
+
+    // Renovación: con un token todavía válido se entrega uno nuevo (y se leen de nuevo el rol y los datos).
+    public LoginResponse renovarToken(String correo) {
+        Usuario usuario = repository.findByCorreoIgnoreCase(correo)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Usuario no encontrado."));
         return new LoginResponse(jwtService.generarToken(usuario), usuario);
     }
 

@@ -37,10 +37,10 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 // Swagger siempre accesible
                 .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
-                // Reservar, ver mis reservas y cancelar una reserva: cualquier usuario con sesión iniciada
-                .requestMatchers(HttpMethod.POST, "/api/reservas").authenticated()
-                .requestMatchers(HttpMethod.GET, "/api/reservas/mis").authenticated()
-                .requestMatchers(HttpMethod.PUT, "/api/reservas/*/cancelar").authenticated()
+                // Reservar, ver mis reservas y cancelar una reserva: clientes (y el administrador)
+                .requestMatchers(HttpMethod.POST, "/api/v1/reservas").hasAnyRole("CLIENTE", "ADMIN")
+                .requestMatchers(HttpMethod.GET, "/api/v1/reservas/mis").hasAnyRole("CLIENTE", "ADMIN")
+                .requestMatchers(HttpMethod.PUT, "/api/v1/reservas/*/cancelar").hasAnyRole("CLIENTE", "ADMIN")
                 // Ver todas las reservas y confirmarlas: solo el rol ADMIN
                 .anyRequest().hasRole("ADMIN"))
             // El token llega en el header "Authorization: Bearer <token>"

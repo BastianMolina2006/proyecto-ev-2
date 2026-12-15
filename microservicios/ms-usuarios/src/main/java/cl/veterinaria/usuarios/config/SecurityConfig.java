@@ -38,7 +38,9 @@ public class SecurityConfig {
                 // Swagger siempre accesible
                 .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                 // Registro y login son públicos
-                .requestMatchers(HttpMethod.POST, "/api/usuarios", "/api/usuarios/login").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/v1/usuarios", "/api/v1/usuarios/login").permitAll()
+                // Renovar el token: cualquier usuario con sesión iniciada
+                .requestMatchers(HttpMethod.POST, "/api/v1/usuarios/refresh").authenticated()
                 // Todo lo demás: solo el rol ADMIN
                 .anyRequest().hasRole("ADMIN"))
             // El token llega en el header "Authorization: Bearer <token>"

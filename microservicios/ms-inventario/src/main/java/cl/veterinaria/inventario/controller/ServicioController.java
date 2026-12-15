@@ -13,7 +13,7 @@ import java.util.List;
 
 @Tag(name = "Servicios", description = "Servicios que ofrece la clínica")
 @RestController
-@RequestMapping("/api/servicios")
+@RequestMapping("/api/v1/servicios")
 @CrossOrigin(origins = "http://localhost:5173")
 public class ServicioController {
 

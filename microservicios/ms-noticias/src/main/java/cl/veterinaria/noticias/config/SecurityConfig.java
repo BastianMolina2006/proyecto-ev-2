@@ -38,7 +38,7 @@ public class SecurityConfig {
                 // Swagger siempre accesible
                 .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                 // Ver las noticias es público
-                .requestMatchers(HttpMethod.GET, "/api/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/v1/**").permitAll()
                 // Todo lo demás: solo el rol ADMIN
                 .anyRequest().hasRole("ADMIN"))
             // El token llega en el header "Authorization: Bearer <token>"

@@ -31,7 +31,7 @@ public class InventarioClient {
     // Descuenta el stock y devuelve nombre y precio reales de cada medicamento.
     public List<ItemInventario> descontar(String token, List<ItemPedido> items) {
         try {
-            return rest.post().uri("/api/medicamentos/descontar")
+            return rest.post().uri("/api/v1/medicamentos/descontar")
                     .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
                     .contentType(MediaType.APPLICATION_JSON)
                     .body(items)
@@ -47,7 +47,7 @@ public class InventarioClient {
     // Devuelve el stock al cancelar un pedido (inventario lo permite solo al administrador).
     public void reponer(String token, List<ItemPedido> items) {
         try {
-            rest.post().uri("/api/medicamentos/reponer")
+            rest.post().uri("/api/v1/medicamentos/reponer")
                     .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
                     .contentType(MediaType.APPLICATION_JSON)
                     .body(items)

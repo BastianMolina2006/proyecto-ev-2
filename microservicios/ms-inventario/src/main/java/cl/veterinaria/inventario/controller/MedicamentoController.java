@@ -1,5 +1,7 @@
 package cl.veterinaria.inventario.controller;
 
+import cl.veterinaria.inventario.model.ItemStock;
+import cl.veterinaria.inventario.model.ItemStockRespuesta;
 import cl.veterinaria.inventario.model.Medicamento;
 import cl.veterinaria.inventario.service.MedicamentoService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -13,7 +15,7 @@ import java.util.List;
 
 @Tag(name = "Medicamentos", description = "Inventario de medicamentos")
 @RestController
-@RequestMapping("/api/medicamentos")
+@RequestMapping("/api/v1/medicamentos")
 @CrossOrigin(origins = "http://localhost:5173")
 public class MedicamentoController {
 
@@ -51,6 +53,19 @@ public class MedicamentoController {
     @DeleteMapping("/{codigo}")
     public ResponseEntity<Void> eliminar(@PathVariable String codigo) {
         service.eliminar(codigo);
+        return ResponseEntity.noContent().build();
+    }
+
+    @Operation(summary = "Descontar stock por una compra (usuario con sesión). 409 si falta stock")
+    @PostMapping("/descontar")
+    public List<ItemStockRespuesta> descontar(@RequestBody List<ItemStock> items) {
+        return service.descontar(items);
+    }
+
+    @Operation(summary = "Administrador: reponer stock (al cancelar un pedido)")
+    @PostMapping("/reponer")
+    public ResponseEntity<Void> reponer(@RequestBody List<ItemStock> items) {
+        service.reponer(items);
         return ResponseEntity.noContent().build();
     }
 }

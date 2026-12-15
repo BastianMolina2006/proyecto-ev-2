@@ -13,7 +13,7 @@ import java.util.List;
 
 @Tag(name = "Noticias", description = "Noticias del sitio")
 @RestController
-@RequestMapping("/api/noticias")
+@RequestMapping("/api/v1/noticias")
 @CrossOrigin(origins = "http://localhost:5173")
 public class NoticiaController {
 

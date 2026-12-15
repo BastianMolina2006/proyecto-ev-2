@@ -37,10 +37,12 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 // Swagger siempre accesible
                 .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
-                // Comprar y ver mis pedidos: cualquier usuario con sesión iniciada
-                .requestMatchers(HttpMethod.POST, "/api/pedidos").authenticated()
-                .requestMatchers(HttpMethod.GET, "/api/pedidos/mis").authenticated()
-                // Ver todos los pedidos y cambiar su estado: solo el rol ADMIN
+                // Comprar y ver mis pedidos: clientes (y el administrador)
+                .requestMatchers(HttpMethod.POST, "/api/v1/pedidos").hasAnyRole("CLIENTE", "ADMIN")
+                .requestMatchers(HttpMethod.GET, "/api/v1/pedidos/mis").hasAnyRole("CLIENTE", "ADMIN")
+                // Ver la lista de pedidos y su detalle: administrador y vendedor
+                .requestMatchers(HttpMethod.GET, "/api/v1/pedidos", "/api/v1/pedidos/*").hasAnyRole("ADMIN", "VENDEDOR")
+                // Cambiar el estado de un pedido: solo el administrador
                 .anyRequest().hasRole("ADMIN"))
             // El token llega en el header "Authorization: Bearer <token>"
             .oauth2ResourceServer(oauth -> oauth.jwt(jwt -> jwt.jwtAuthenticationConverter(convertirRoles())));

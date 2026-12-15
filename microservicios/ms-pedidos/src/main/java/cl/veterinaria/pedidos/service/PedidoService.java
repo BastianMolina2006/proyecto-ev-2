@@ -61,6 +61,11 @@ public class PedidoService {
         return repository.findByUsuarioCorreoOrderByFechaDesc(correo);
     }
 
+    public Pedido obtener(Long id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Pedido no encontrado"));
+    }
+
     public List<Pedido> todos() {
         return repository.findAllByOrderByFechaDesc();
     }

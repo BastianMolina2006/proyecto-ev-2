@@ -9,13 +9,15 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @Tag(name = "Usuarios", description = "Registro, login y administración de usuarios")
 @RestController
-@RequestMapping("/api/usuarios")
+@RequestMapping("/api/v1/usuarios")
 @CrossOrigin(origins = "http://localhost:5173")
 public class UsuarioController {
 
@@ -59,5 +61,12 @@ public class UsuarioController {
     @PostMapping("/login")
     public LoginResponse login(@RequestBody LoginRequest datos) {
         return service.login(datos.correo(), datos.clave());
+    }
+
+    // POST /api/v1/usuarios/refresh -> entrega un token nuevo a quien aún tiene uno válido.
+    @Operation(summary = "Renovar el token JWT (requiere un token vigente)")
+    @PostMapping("/refresh")
+    public LoginResponse renovar(@AuthenticationPrincipal Jwt jwt) {
+        return service.renovarToken(jwt.getSubject());
     }
 }

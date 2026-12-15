@@ -16,7 +16,7 @@ import java.util.List;
 
 @Tag(name = "Reservas", description = "Reserva de servicios veterinarios")
 @RestController
-@RequestMapping("/api/reservas")
+@RequestMapping("/api/v1/reservas")
 @CrossOrigin(origins = "http://localhost:5173")
 public class ReservaController {
 

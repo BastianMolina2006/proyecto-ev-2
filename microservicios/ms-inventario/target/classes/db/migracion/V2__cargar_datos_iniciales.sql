@@ -1,3 +1,4 @@
+-- Carga inicial: los mismos datos que tenía el front en Medicamentos.ts y Servicios.ts.
 INSERT INTO medicamento (codigo, categoria, nombre, principio, presentacion, especie, stock, precio, imagen) VALUES
 ('ME001', 'Antibióticos', 'Amoxibay 250mg', 'Amoxicilina', 'Blíster 10 comp.', 'Perro / Gato', 45, 4200, '/img/Medicamentos/Antibioticos/ME001.jpg'),
 ('ME002', 'Antibióticos', 'Enrox 50mg', 'Enrofloxacino', 'Blíster 10 comp.', 'Perro / Gato', 30, 6800, '/img/Medicamentos/Antibioticos/ME002.jpg'),

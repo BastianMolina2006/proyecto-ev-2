@@ -24,7 +24,7 @@ public class InventarioClient {
 
     public ServicioInventario servicio(String codigo) {
         try {
-            return rest.get().uri("/api/servicios/{codigo}", codigo).retrieve().body(ServicioInventario.class);
+            return rest.get().uri("/api/v1/servicios/{codigo}", codigo).retrieve().body(ServicioInventario.class);
         } catch (RestClientResponseException e) {
             String mensaje = "Error en el servicio de inventario";
             try {

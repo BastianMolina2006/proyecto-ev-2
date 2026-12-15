@@ -1,3 +1,4 @@
+-- Tablas del inventario de la veterinaria.
 CREATE TABLE medicamento (
     codigo VARCHAR(10) NOT NULL,
     categoria VARCHAR(60) NOT NULL,
