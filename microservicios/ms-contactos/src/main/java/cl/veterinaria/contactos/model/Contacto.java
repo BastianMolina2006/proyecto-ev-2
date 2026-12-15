@@ -7,6 +7,7 @@ import lombok.Data;
 
 import java.time.LocalDateTime;
 
+// Contacto: mensaje enviado desde el formulario de contacto.
 @Data
 @Entity
 @Table(name = "contacto")

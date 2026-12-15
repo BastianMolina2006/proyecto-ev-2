@@ -9,6 +9,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
+// Lógica del negocio de contactos.
 @Service
 public class ContactoService {
 
