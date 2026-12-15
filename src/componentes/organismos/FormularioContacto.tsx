@@ -87,8 +87,8 @@ export default function FormularioContacto() {
       <form onSubmit={manejarEnvio} noValidate>
         {/* Campo Nombre */}
         <div className="mb-3">
-          <label className="form-label small text-secondary fw-semibold">Nombre completo</label>
-          <input
+          <label htmlFor="nombre" className="form-label small text-secondary fw-semibold">Nombre completo</label>
+          <input id="nombre" autoComplete="name"
             type="text"
             className={`form-control ${errores.nombre ? 'is-invalid' : ''}`}
             placeholder="Ej: Patricio Valdés"
@@ -107,8 +107,8 @@ export default function FormularioContacto() {
 
         {/* Campo Correo */}
         <div className="mb-3">
-          <label className="form-label small text-secondary fw-semibold">Correo electrónico</label>
-          <input
+          <label htmlFor="correo" className="form-label small text-secondary fw-semibold">Correo electrónico</label>
+          <input id="correo" autoComplete="email"
             type="email"
             className={`form-control ${errores.correo ? 'is-invalid' : ''}`}
             placeholder="ejemplo@correo.com"
@@ -127,8 +127,8 @@ export default function FormularioContacto() {
 
         {/* Campo Mensaje */}
         <div className="mb-4">
-          <label className="form-label small text-secondary fw-semibold">Mensaje o consulta</label>
-          <textarea
+          <label htmlFor="mensaje" className="form-label small text-secondary fw-semibold">Mensaje o consulta</label>
+          <textarea id="mensaje" autoComplete="off"
             className={`form-control ${errores.mensaje ? 'is-invalid' : ''}`}
             rows={4}
             placeholder="Escribe aquí tu consulta sobre servicios o medicamentos..."

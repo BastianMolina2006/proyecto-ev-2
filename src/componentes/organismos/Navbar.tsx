@@ -33,6 +33,7 @@ function Navbar() {
   useLocation(); // al cambiar de página el componente se vuelve a dibujar y lee la sesión de nuevo
   const navigate = useNavigate();
   const usuarioActivo = obtenerSesionActiva();
+  const esVendedor = usuarioActivo?.tipoUsuario === 'Vendedor'; // el vendedor no compra: solo ve productos y pedidos
   const cantidadCarrito = useCantidadCarrito(usuarioActivo?.correo);
   const [menuAbierto, setMenuAbierto] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -90,19 +91,21 @@ function Navbar() {
 
           {/* Carrito y menú de usuario */}
           <div className="d-flex align-items-center gap-2 order-2 order-lg-3">
-            <Link
-              to="/carrito"
-              aria-label="Carrito de compras"
-              className="position-relative d-flex align-items-center justify-content-center rounded-circle text-vet-verde"
-              style={{ width: '40px', height: '40px', border: '1px solid #cfe0d6' }}
-            >
-              <IconoCarrito />
-              {cantidadCarrito > 0 && (
-                <span className="position-absolute badge rounded-pill bg-danger" style={{ top: '-4px', right: '-4px' }}>
-                  {cantidadCarrito}
-                </span>
-              )}
-            </Link>
+            {!esVendedor && (
+              <Link
+                to="/carrito"
+                aria-label="Carrito de compras"
+                className="position-relative d-flex align-items-center justify-content-center rounded-circle text-vet-verde"
+                style={{ width: '40px', height: '40px', border: '1px solid #cfe0d6' }}
+              >
+                <IconoCarrito />
+                {cantidadCarrito > 0 && (
+                  <span className="position-absolute badge rounded-pill bg-danger" style={{ top: '-4px', right: '-4px' }}>
+                    {cantidadCarrito}
+                  </span>
+                )}
+              </Link>
+            )}
 
             <div className="position-relative" ref={menuRef}>
               <button
@@ -134,9 +137,13 @@ function Navbar() {
                         <div className="small text-muted">{usuarioActivo.tipoUsuario}</div>
                       </div>
                       <hr className="dropdown-divider" />
-                      <Link to="/mis-compras" className="dropdown-item rounded-2" onClick={cerrarMenu}>Mis compras y reservas</Link>
-                      {usuarioActivo.tipoUsuario === 'Administrador' && (
-                        <Link to="/admin" className="dropdown-item rounded-2 fw-semibold text-vet-verde" onClick={cerrarMenu}>Panel de administración</Link>
+                      {!esVendedor && (
+                        <Link to="/mis-compras" className="dropdown-item rounded-2" onClick={cerrarMenu}>Mis compras y reservas</Link>
+                      )}
+                      {(usuarioActivo.tipoUsuario === 'Administrador' || esVendedor) && (
+                        <Link to="/admin" className="dropdown-item rounded-2 fw-semibold text-vet-verde" onClick={cerrarMenu}>
+                          {esVendedor ? 'Panel de ventas' : 'Panel de administración'}
+                        </Link>
                       )}
                       <hr className="dropdown-divider" />
                       <button type="button" className="dropdown-item rounded-2 text-danger fw-semibold" onClick={handleCerrarSesion}>

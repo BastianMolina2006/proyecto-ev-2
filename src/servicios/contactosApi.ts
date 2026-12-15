@@ -1,6 +1,6 @@
 import { peticion } from './http';
 
-const URL_CONTACTOS = 'http://localhost:8082/api/contactos';
+const URL_CONTACTOS = 'http://localhost:8082/api/v1/contactos';
 
 export interface ContactoApi {
   id: number;

@@ -1,7 +1,7 @@
 import { peticion } from './http';
 import type { Usuario } from '../data/Usuarios';
 
-const URL_USUARIOS = 'http://localhost:8083/api/usuarios';
+const URL_USUARIOS = 'http://localhost:8083/api/v1/usuarios';
 
 // El microservicio nunca devuelve la clave, por eso se completa vacía.
 export interface UsuarioApi extends Usuario {
@@ -21,6 +21,12 @@ export const loginApi = async (correo: string, clave: string) => {
     { method: 'POST', body: JSON.stringify({ correo, clave }) },
     false
   );
+  return { token: respuesta.token, usuario: conClave(respuesta.usuario) };
+};
+
+// Renueva el token (requiere un token vigente): entrega un token nuevo y los datos actualizados del usuario.
+export const renovarTokenApi = async () => {
+  const respuesta = await peticion<{ token: string; usuario: RespuestaUsuario }>(`${URL_USUARIOS}/refresh`, { method: 'POST' });
   return { token: respuesta.token, usuario: conClave(respuesta.usuario) };
 };
 

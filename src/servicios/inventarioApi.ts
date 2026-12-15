@@ -4,8 +4,8 @@ import type { Medicamento, Servicio } from '../data/tipos';
 import { medicamentosSeed } from '../data/Medicamentos';
 import { serviciosSeed } from '../data/Servicios';
 
-const URL_MEDICAMENTOS = 'http://localhost:8084/api/medicamentos';
-const URL_SERVICIOS = 'http://localhost:8084/api/servicios';
+const URL_MEDICAMENTOS = 'http://localhost:8084/api/v1/medicamentos';
+const URL_SERVICIOS = 'http://localhost:8084/api/v1/servicios';
 
 // ---- Medicamentos ----
 export const listarMedicamentos = () => peticion<Medicamento[]>(URL_MEDICAMENTOS, undefined, false); // público

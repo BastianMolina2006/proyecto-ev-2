@@ -1,6 +1,6 @@
 import { peticion } from './http';
 
-const URL_RESERVAS = 'http://localhost:8088/api/reservas';
+const URL_RESERVAS = 'http://localhost:8088/api/v1/reservas';
 
 export interface ReservaApi {
   id: number;

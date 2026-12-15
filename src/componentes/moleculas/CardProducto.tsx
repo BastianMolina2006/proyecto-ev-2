@@ -14,7 +14,7 @@ export const CardProducto: React.FC<CardProductoProps> = ({
   icono
 }) => {
   return (
-    <div className="border border-gray-400 bg-white flex flex-col text-left">
+    <article className="border border-gray-400 bg-white flex flex-col text-left">
       <div className="h-28 bg-[#edf3ef] flex items-center justify-center border-b border-gray-300">
         {icono}
       </div>
@@ -27,7 +27,7 @@ export const CardProducto: React.FC<CardProductoProps> = ({
           {precio}
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 

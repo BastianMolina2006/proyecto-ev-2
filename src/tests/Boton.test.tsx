@@ -9,10 +9,12 @@ import { FormNuevoMed } from '../paginas/admin/FormNuevoMed';
 import { autenticarUsuario } from '../data/Usuarios';
 
 test('CardServicio renderiza correctamente el titulo y subtitulo pasados por props', () => {
-  const propsTest: any = {
+  const propsTest = {
     titulo: 'Consultas Veterinarias',
     subtitulo: 'Cotiza tu consulta medica',
-    link: '/servicios'
+    precio: '$10.000 - $25.000',
+    icono: '/img/consulta.jpg',
+    ruta: '/servicios'
   };
 
   render(

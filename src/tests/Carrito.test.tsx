@@ -1,7 +1,7 @@
 //@vitest-environment jsdom
 import '@testing-library/jest-dom/vitest';
 import { test, expect, beforeEach, afterEach, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, cleanup } from '@testing-library/react';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import RutaProtegida from '../componentes/RutaProtegida';
 import Carrito from '../paginas/Carrito';
@@ -17,6 +17,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  cleanup();
   vi.unstubAllGlobals();
 });
 

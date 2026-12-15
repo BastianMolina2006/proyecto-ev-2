@@ -8,7 +8,7 @@ interface Props {
 
 export const CardServicioItem: React.FC<Props> = ({ servicio }) => {
   return (
-    <div className="card h-100 border-vet p-3 text-start shadow-sm rounded-3">
+    <article className="card h-100 border-vet p-3 text-start shadow-sm rounded-3">
       <div className="d-flex justify-content-between align-items-center mb-2">
         <span className="badge bg-vet-claro text-vet-verde border-vet fw-semibold px-2 py-1">
           {servicio.especie}
@@ -38,7 +38,7 @@ export const CardServicioItem: React.FC<Props> = ({ servicio }) => {
           Ver detalle →
         </Link>
       </div>
-    </div>
+    </article>
   );
 };
 

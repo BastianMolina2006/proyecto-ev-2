@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { peticion } from './http';
 import { obtenerToken } from './sesion';
 
-const URL_CARRITO = 'http://localhost:8086/api/carrito';
+const URL_CARRITO = 'http://localhost:8086/api/v1/carrito';
 
 export interface ItemCarrito {
   id: number;
