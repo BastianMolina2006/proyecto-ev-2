@@ -1,5 +1,6 @@
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useServicios } from '../servicios/inventarioApi';
+import BotonAgregarCarrito from '../componentes/organismos/BotonAgregarCarrito';
 
 export const DetalleServicio = () => {
   const { codigo } = useParams<{ codigo: string }>();
@@ -130,6 +131,8 @@ export const DetalleServicio = () => {
           </p>
         </div>
       </div>
+
+      <BotonAgregarCarrito tipo="SERVICIO" codigo={servicio.codigo} />
     </div>
   </div>
 </div>

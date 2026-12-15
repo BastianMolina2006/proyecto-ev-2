@@ -22,6 +22,11 @@ import AdminInventario from './paginas/admin/AdminInventario';
 import AdminClientes from './paginas/admin/AdminClientes';
 import AdminContactos from './paginas/admin/AdminContactos';
 import AdminNoticias from './paginas/admin/AdminNoticias';
+import AdminCarritos from './paginas/admin/AdminCarritos';
+import AdminPedidos from './paginas/admin/AdminPedidos';
+import AdminReservas from './paginas/admin/AdminReservas';
+import Carrito from './paginas/Carrito';
+import MisCompras from './paginas/MisCompras';
 import Contacto from './paginas/Contacto';
 import DetalleNoticia from './paginas/DetalleNoticia';
 import Noticias from './paginas/Noticias';
@@ -52,6 +57,12 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/registro" element={<Registro />} />
 
+          {/* Carrito y compras: cualquier usuario con sesión iniciada */}
+          <Route element={<RutaProtegida />}>
+            <Route path="/carrito" element={<Carrito />} />
+            <Route path="/mis-compras" element={<MisCompras />} />
+          </Route>
+
           {/* Panel de administración: solo el rol Administrador */}
           <Route element={<RutaProtegida rolPermitido="Administrador" />}>
             <Route path="/admin" element={<AdminLayout />}>
@@ -60,6 +71,9 @@ function App() {
               <Route path="clientes" element={<AdminClientes />} />
               <Route path="contactos" element={<AdminContactos />} />
               <Route path="noticias" element={<AdminNoticias />} />
+              <Route path="carritos" element={<AdminCarritos />} />
+              <Route path="pedidos" element={<AdminPedidos />} />
+              <Route path="reservas" element={<AdminReservas />} />
             </Route>
           </Route>
           <Route path="/administracion" element={<Navigate to="/admin" replace />} />

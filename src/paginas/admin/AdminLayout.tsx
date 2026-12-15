@@ -89,6 +89,39 @@ export const AdminLayout = () => {
             >
               <span>📰</span> Noticias
             </NavLink>
+
+            <NavLink
+              to="/admin/carritos"
+              className={({ isActive }) =>
+                `btn text-start d-flex align-items-center gap-2 px-3 py-2 rounded-3 border-0 fw-semibold ${
+                  isActive ? 'bg-white text-success shadow-sm' : 'text-white-50 bg-transparent'
+                }`
+              }
+            >
+              <span>🛒</span> Carritos
+            </NavLink>
+
+            <NavLink
+              to="/admin/pedidos"
+              className={({ isActive }) =>
+                `btn text-start d-flex align-items-center gap-2 px-3 py-2 rounded-3 border-0 fw-semibold ${
+                  isActive ? 'bg-white text-success shadow-sm' : 'text-white-50 bg-transparent'
+                }`
+              }
+            >
+              <span>📦</span> Pedidos
+            </NavLink>
+
+            <NavLink
+              to="/admin/reservas"
+              className={({ isActive }) =>
+                `btn text-start d-flex align-items-center gap-2 px-3 py-2 rounded-3 border-0 fw-semibold ${
+                  isActive ? 'bg-white text-success shadow-sm' : 'text-white-50 bg-transparent'
+                }`
+              }
+            >
+              <span>📅</span> Reservas
+            </NavLink>
           </div>
         </div>
 

@@ -1,5 +1,6 @@
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useMedicamentos } from '../servicios/inventarioApi';
+import BotonAgregarCarrito from '../componentes/organismos/BotonAgregarCarrito';
 
 export const DetalleMedicamento = () => {
   const { codigo } = useParams<{ codigo: string }>();
@@ -124,6 +125,8 @@ export const DetalleMedicamento = () => {
           {medicamento.stock} unidades en stock
         </span>
       </div>
+
+      <BotonAgregarCarrito tipo="MEDICAMENTO" codigo={medicamento.codigo} deshabilitado={medicamento.stock < 1} />
     </div>
   </div>
 </div>
