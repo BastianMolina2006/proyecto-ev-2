@@ -36,7 +36,7 @@ public class ContactoController {
     @Operation(summary = "Listar los mensajes de contacto")
     @GetMapping
     public List<Contacto> listar() {
-        return service.listar();
+        return service.listar(); 
     }
 
     // PUT cambia el estado a ATENDIDO.
