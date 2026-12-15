@@ -31,7 +31,7 @@ export const Login = () => {
     guardarToken(respuesta.token); // token JWT que se enviará en cada petición
     guardarSesion(usuario);
 
-    if (usuario.tipoUsuario === 'Administrador') {
+    if (usuario.tipoUsuario === 'Administrador' || usuario.tipoUsuario === 'Vendedor') {
       navigate('/admin');
     } else {
       navigate('/');
@@ -39,7 +39,7 @@ export const Login = () => {
   };
 
   return (
-    <div 
+    <section 
       className="position-fixed top-0 start-0 w-100 h-100 bg-white overflow-hidden" 
       style={{ zIndex: 1050 }}
     >
@@ -118,10 +118,10 @@ export const Login = () => {
             <form onSubmit={handleSubmit} noValidate>
               
               <div className="mb-3">
-                <label className="form-label small text-secondary mb-1">
+                <label htmlFor="correo" className="form-label small text-secondary mb-1">
                   Correo electrónico
                 </label>
-                <input
+                <input id="correo" autoComplete="username"
                   type="email"
                   className="form-control py-2 px-3 border-vet rounded-2"
                   placeholder="correo@ejemplo.com"
@@ -131,10 +131,10 @@ export const Login = () => {
               </div>
 
               <div className="mb-4">
-                <label className="form-label small text-secondary mb-1">
+                <label htmlFor="clave" className="form-label small text-secondary mb-1">
                   Contraseña
                 </label>
-                <input
+                <input id="clave" autoComplete="current-password"
                   type="password"
                   className="form-control py-2 px-3 border-vet rounded-2"
                   placeholder="••••••••"
@@ -164,7 +164,7 @@ export const Login = () => {
         </div>
 
       </div>
-    </div>
+    </section>
   );
 };
 

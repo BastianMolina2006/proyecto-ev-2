@@ -79,7 +79,7 @@ export const Registro = () => {
   };
 
   return (
-    <div 
+    <section 
       className="position-fixed top-0 start-0 w-100 h-100 overflow-y-auto d-flex justify-content-center align-items-center py-5 px-3"
       style={{ 
         backgroundColor: '#f2f6f3', 
@@ -123,10 +123,10 @@ export const Registro = () => {
           {/* Fila 1: RUN y Tipo de Usuario */}
           <div className="row g-3 mb-3">
             <div className="col-12 col-sm-6">
-              <label className="form-label small text-secondary fw-semibold mb-1">
+              <label htmlFor="run" className="form-label small text-secondary fw-semibold mb-1">
                 RUN (sin puntos ni guión)
               </label>
-              <input
+              <input id="run" autoComplete="off"
                 type="text"
                 placeholder="123456785"
                 className={`form-control rounded-3 py-2 ${errores.run ? 'border-danger' : 'border-vet'}`}
@@ -140,10 +140,10 @@ export const Registro = () => {
           {/* Fila 2: Nombre y Apellidos */}
           <div className="row g-3 mb-3">
             <div className="col-12 col-sm-6">
-              <label className="form-label small text-secondary fw-semibold mb-1">
+              <label htmlFor="nombre" className="form-label small text-secondary fw-semibold mb-1">
                 Nombre
               </label>
-              <input
+              <input id="nombre" autoComplete="given-name"
                 type="text"
                 placeholder="María"
                 className={`form-control rounded-3 py-2 ${errores.nombre ? 'border-danger' : 'border-vet'}`}
@@ -154,10 +154,10 @@ export const Registro = () => {
             </div>
 
             <div className="col-12 col-sm-6">
-              <label className="form-label small text-secondary fw-semibold mb-1">
+              <label htmlFor="apellidos" className="form-label small text-secondary fw-semibold mb-1">
                 Apellidos
               </label>
-              <input
+              <input id="apellidos" autoComplete="family-name"
                 type="text"
                 placeholder="González López"
                 className={`form-control rounded-3 py-2 ${errores.apellidos ? 'border-danger' : 'border-vet'}`}
@@ -170,10 +170,10 @@ export const Registro = () => {
 
           {/* Correo Electrónico */}
           <div className="mb-3">
-            <label className="form-label small text-secondary fw-semibold mb-1">
+            <label htmlFor="correo" className="form-label small text-secondary fw-semibold mb-1">
               Correo electrónico
             </label>
-            <input
+            <input id="correo" autoComplete="email"
               type="email"
               placeholder="correo@ejemplo.com"
               className={`form-control rounded-3 py-2 ${errores.correo ? 'border-danger' : 'border-vet'}`}
@@ -185,10 +185,10 @@ export const Registro = () => {
 
           {/* Contraseña */}
           <div className="mb-3">
-            <label className="form-label small text-secondary fw-semibold mb-1">
+            <label htmlFor="clave" className="form-label small text-secondary fw-semibold mb-1">
               Contraseña (4-10 caracteres)
             </label>
-            <input
+            <input id="clave" autoComplete="new-password"
               type="password"
               placeholder="••••••••"
               className={`form-control rounded-3 py-2 ${errores.clave ? 'border-danger' : 'border-vet'}`}
@@ -200,10 +200,10 @@ export const Registro = () => {
 
           {/* Fecha de nacimiento (opcional) */}
           <div className="mb-3">
-            <label className="form-label small text-secondary fw-semibold mb-1">
+            <label htmlFor="fechaNacimiento" className="form-label small text-secondary fw-semibold mb-1">
               Fecha de nacimiento (opcional)
             </label>
-            <input
+            <input id="fechaNacimiento" autoComplete="bday"
               type="date"
               className="form-control rounded-3 py-2 border-vet text-secondary"
               value={fechaNacimiento}
@@ -214,10 +214,10 @@ export const Registro = () => {
           {/* Fila 3: Región y Comuna */}
           <div className="row g-3 mb-3">
             <div className="col-12 col-sm-6">
-              <label className="form-label small text-secondary fw-semibold mb-1">
+              <label htmlFor="region" className="form-label small text-secondary fw-semibold mb-1">
                 Región
               </label>
-              <select
+              <select id="region" autoComplete="address-level1"
                 className={`form-select rounded-3 py-2 text-secondary ${errores.region ? 'border-danger' : 'border-vet'}`}
                 value={region}
                 onChange={(e) => setRegion(e.target.value)}
@@ -231,10 +231,10 @@ export const Registro = () => {
             </div>
 
             <div className="col-12 col-sm-6">
-              <label className="form-label small text-secondary fw-semibold mb-1">
+              <label htmlFor="comuna" className="form-label small text-secondary fw-semibold mb-1">
                 Comuna
               </label>
-              <select
+              <select id="comuna" autoComplete="address-level2"
                 className={`form-select rounded-3 py-2 text-secondary ${errores.comuna ? 'border-danger' : 'border-vet'}`}
                 value={comuna}
                 onChange={(e) => setComuna(e.target.value)}
@@ -251,10 +251,10 @@ export const Registro = () => {
 
           {/* Dirección */}
           <div className="mb-4">
-            <label className="form-label small text-secondary fw-semibold mb-1">
+            <label htmlFor="direccion" className="form-label small text-secondary fw-semibold mb-1">
               Dirección
             </label>
-            <input
+            <input id="direccion" autoComplete="street-address"
               type="text"
               placeholder="Av. Principal 123"
               className={`form-control rounded-3 py-2 ${errores.direccion ? 'border-danger' : 'border-vet'}`}
@@ -275,7 +275,7 @@ export const Registro = () => {
 
         </form>
       </div>
-    </div>
+    </section>
   );
 };
 

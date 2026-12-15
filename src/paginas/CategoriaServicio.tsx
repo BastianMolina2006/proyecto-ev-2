@@ -43,7 +43,7 @@ export const CategoriaServicio = () => {
   }, [servicios, nombreCategoria, busqueda, especieFiltro, orden]);
 
   return (
-    <div className="container py-3">
+    <section className="container py-3">
         
       <nav aria-label="breadcrumb">
         <ol className="breadcrumb small text-muted mb-3">
@@ -127,7 +127,7 @@ export const CategoriaServicio = () => {
           ))}
         </div>
       )}
-    </div>
+    </section>
   );
 };
 

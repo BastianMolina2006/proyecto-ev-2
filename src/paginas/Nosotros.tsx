@@ -6,7 +6,7 @@ interface Nosotros {
 
 export default function Nosotros() {
   return (
-    <div className="container py-5">
+    <section className="container py-5">
       <div className="row align-items-center mb-5">
         <div className="col-lg-6 text-lg-start text-center mb-4 mb-lg-0">
           <h1 className="fw-bold text-vet-verde mb-3 font-serif-vet">
@@ -80,6 +80,16 @@ export default function Nosotros() {
           </div>
         </div>
       </div>
-    </div>
+
+      <section className="mt-5" aria-labelledby="titulo-video">
+        <h2 id="titulo-video" className="fw-bold text-vet-verde font-serif-vet text-center mb-3">Conoce nuestra clínica</h2>
+        <div className="ratio ratio-16x9 mx-auto shadow-sm rounded-4 overflow-hidden" style={{ maxWidth: '820px' }}>
+          <video controls preload="metadata" poster="/video/poster.png">
+            <source src="/video/presentacion.mp4" type="video/mp4" />
+            Tu navegador no puede reproducir este video.
+          </video>
+        </div>
+      </section>
+    </section>
   );
 }

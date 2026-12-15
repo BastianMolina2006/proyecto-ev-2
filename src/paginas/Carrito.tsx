@@ -130,7 +130,7 @@ export default function Carrito() {
   const vacio = !cargando && items.length === 0;
 
   return (
-    <div className="container py-4">
+    <section className="container py-4">
       <h1 className="fw-bold font-serif-vet text-vet-verde mb-1">Mi carrito</h1>
       <p className="text-secondary small mb-4">Revisa tus productos y reservas antes de confirmar.</p>
 
@@ -269,6 +269,6 @@ export default function Carrito() {
           </button>
         </div>
       )}
-    </div>
+    </section>
   );
 }

@@ -41,7 +41,7 @@ export default function MisCompras() {
   };
 
   return (
-    <div className="container py-4">
+    <section className="container py-4">
       <h1 className="fw-bold font-serif-vet text-vet-verde mb-1">Mis compras y reservas</h1>
       <p className="text-secondary small mb-4">Sigue el estado de tus pedidos de medicamentos y de tus reservas de servicios.</p>
 
@@ -117,6 +117,6 @@ export default function MisCompras() {
           </tbody>
         </table>
       </div>
-    </div>
+    </section>
   );
 }

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { listarUsuarios, actualizarUsuario, eliminarUsuario, type UsuarioApi } from '../../servicios/usuariosApi';
 
-const TIPOS_USUARIO = ['Cliente', 'Recepcionista', 'Veterinario', 'Administrador'];
+const TIPOS_USUARIO = ['Cliente', 'Vendedor', 'Administrador'];
 
 export const AdminClientes = () => {
   const [usuarios, setUsuarios] = useState<UsuarioApi[]>([]);

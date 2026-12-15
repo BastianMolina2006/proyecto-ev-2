@@ -110,7 +110,7 @@ export const Medicamentos = () => {
   ];
 
   return (
-    <div className="container py-3">
+    <section className="container py-3">
       {/* Breadcrumb */}
       <nav aria-label="breadcrumb">
         <ol className="breadcrumb small text-muted mb-4">
@@ -145,7 +145,7 @@ export const Medicamentos = () => {
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 

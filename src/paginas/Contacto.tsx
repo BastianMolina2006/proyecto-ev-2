@@ -3,7 +3,7 @@ import FormularioContacto from '../componentes/organismos/FormularioContacto';
 
 function Contacto() {
   return (
-    <div className="container py-3">
+    <section className="container py-3">
       {/* Barra superior idéntica a Inicio */}
       <div className="d-flex justify-content-start gap-1 mb-2" style={{ fontSize: '13px', color: '#184e36' }}>
         <Link to="/login" className="text-decoration-none" style={{ color: '#184e36' }}>
@@ -74,7 +74,7 @@ function Contacto() {
           </Link>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 

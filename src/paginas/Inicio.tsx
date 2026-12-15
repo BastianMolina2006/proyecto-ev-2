@@ -10,7 +10,7 @@ function Inicio() {
   ];
 
   return (
-    <div className="container py-3">
+    <section className="container py-3">
 
     <div className="container py-4">
       <div className="row align-items-center bg-vet-claro p-4 p-md-5 rounded border border-vet mb-5">
@@ -92,7 +92,7 @@ function Inicio() {
         </Link>
       </div>
     </div>
-    </div>
+    </section>
   );
 }
 

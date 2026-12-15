@@ -22,7 +22,7 @@ export default function Noticias() {
   );
 
   return (
-    <div className="container py-5">
+    <section className="container py-5">
       <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
         <div>
           <h2 className="fw-bold text-vet-verde m-0 font-serif-vet">Noticias y Novedades Animales</h2>
@@ -69,6 +69,6 @@ export default function Noticias() {
           </div>
         )}
       </div>
-    </div>
+    </section>
   );
 }

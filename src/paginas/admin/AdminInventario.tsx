@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
+import { obtenerSesionActiva } from '../../data/Usuarios';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { medicamentosSeed } from '../../data/Medicamentos';
 import { serviciosSeed } from '../../data/Servicios';
@@ -21,6 +22,8 @@ export const AdminInventario = () => {
 
   // ================= ESTADOS: MEDICAMENTOS (TEMPORAL EN MEMORIA) =================
   const [medicamentos, setMedicamentos] = useState<Medicamento[]>(medicamentosSeed);
+  // El vendedor solo puede ver la lista y el detalle: sin crear, editar ni eliminar
+  const soloLectura = obtenerSesionActiva()?.tipoUsuario === 'Vendedor';
   const [errorApi, setErrorApi] = useState('');
   const [mostrarNuevoMed, setMostrarNuevoMed] = useState(false);
   const [editandoMed, setEditandoMed] = useState<Medicamento | null>(null);
@@ -217,6 +220,7 @@ export const AdminInventario = () => {
         <div>
           <div className="d-flex justify-content-between align-items-center mb-3">
             <small className="text-secondary">Inventario de medicamentos y productos veterinarios.</small>
+            {!soloLectura && (
             <button 
               onClick={() => {
                 setMostrarNuevoMed(true);
@@ -227,6 +231,7 @@ export const AdminInventario = () => {
             >
               Nuevo medicamento
             </button>
+            )}
           </div>
 
           {/* Alerta de Stock Bajo */}
@@ -350,6 +355,7 @@ export const AdminInventario = () => {
                     <td className="fw-semibold">${m.precio.toLocaleString('es-CL')}</td>
                     <td className="text-end px-3">
                       <div className="d-inline-flex gap-1">
+                        {!soloLectura && (
                         <button 
                           onClick={() => {
                             setEditandoMed(m);
@@ -360,6 +366,7 @@ export const AdminInventario = () => {
                         >
                           Editar
                         </button>
+                        )}
                         <button 
                           onClick={() => navigate(`/medicamentos/${m.codigo}`)} 
                           className="btn btn-sm btn-outline-primary py-1 px-2" 
@@ -367,6 +374,7 @@ export const AdminInventario = () => {
                         >
                           Ver
                         </button>
+                        {!soloLectura && (
                         <button 
                           onClick={() => borrarMed(m)} 
                           className="btn btn-sm btn-danger py-1 px-2" 
@@ -374,6 +382,7 @@ export const AdminInventario = () => {
                         >
                           Eliminar
                         </button>
+                        )}
                       </div>
                     </td>
                   </tr>
@@ -391,6 +400,7 @@ export const AdminInventario = () => {
         <div>
           <div className="d-flex justify-content-between align-items-center mb-3">
             <small className="text-secondary">Listado de todos los servicios disponibles en el sistema.</small>
+            {!soloLectura && (
             <button 
               onClick={() => {
                 setMostrarNuevoServ(true);
@@ -401,6 +411,7 @@ export const AdminInventario = () => {
             >
               Nuevo servicio
             </button>
+            )}
           </div>
 
           {/* Formulario de Creación de Servicio */}
@@ -494,6 +505,7 @@ export const AdminInventario = () => {
                     <td className="fw-semibold">${s.precio.toLocaleString('es-CL')}</td>
                     <td className="text-end px-3">
                       <div className="d-inline-flex gap-1">
+                        {!soloLectura && (
                         <button 
                           onClick={() => {
                             setEditandoServ(s);
@@ -504,6 +516,7 @@ export const AdminInventario = () => {
                         >
                           Editar
                         </button>
+                        )}
                         <button 
                           onClick={() => navigate(`/servicios/${s.codigo}`)} 
                           className="btn btn-sm btn-outline-primary py-1 px-2" 
@@ -511,6 +524,7 @@ export const AdminInventario = () => {
                         >
                           Ver
                         </button>
+                        {!soloLectura && (
                         <button 
                           onClick={() => borrarServ(s)}
                           className="btn btn-sm btn-danger py-1 px-2"
@@ -518,6 +532,7 @@ export const AdminInventario = () => {
                         >
                           Eliminar
                         </button>
+                        )}
                       </div>
                     </td>
                   </tr>
