@@ -31,6 +31,7 @@ import Contacto from './paginas/Contacto';
 import DetalleNoticia from './paginas/DetalleNoticia';
 import Noticias from './paginas/Noticias';
 import Nosotros from './paginas/Nosotros';
+import VistaVendedor from './paginas/admin/VistaVendedor';
 
 
 function App() {
@@ -77,6 +78,10 @@ function App() {
             </Route>
           </Route>
           <Route path="/administracion" element={<Navigate to="/admin" replace />} />
+
+          <Route element={<RutaProtegida rolPermitido="Vendedor" />}>
+          <Route path="/vendedor" element={<VistaVendedor />} />
+            </Route>
 
           <Route path="*" element={<Inicio />} />
         </Routes>

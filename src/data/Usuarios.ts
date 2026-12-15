@@ -34,6 +34,17 @@ const USUARIOS_DEMO: Usuario[] = [
     region: "Metropolitana",
     comuna: "Providencia",
     direccion: "Av. Los Leones 456"
+  },
+  {
+    run: "333333333",
+    tipoUsuario: "Vendedor",
+    nombre: "Vendedor",
+    apellidos: "Veterinaria",
+    correo: "vendedor@sanmarcos.cl",
+    clave: "vend123",
+    region: "Metropolitana",
+    comuna: "Santiago",
+    direccion: "Av. Providencia 789"
   }
 ];
 
