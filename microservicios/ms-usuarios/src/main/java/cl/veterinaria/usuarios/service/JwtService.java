@@ -43,6 +43,7 @@ public class JwtService {
         return encoder.encode(JwtEncoderParameters.from(cabecera, datos)).getTokenValue();
     }
 
+    // "Administrador" -> ADMIN. Los demás tipos quedan en mayúsculas (CLIENTE, VETERINARIO...).
     private String rolDe(Usuario usuario) {
         String tipo = usuario.getTipoUsuario();
         return "Administrador".equals(tipo) ? "ADMIN" : tipo.toUpperCase();

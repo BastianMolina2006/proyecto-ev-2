@@ -23,6 +23,7 @@ import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
+// Seguridad: valida el token JWT y decide qué rol puede entrar a cada endpoint.
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
@@ -31,21 +32,21 @@ public class SecurityConfig {
     public SecurityFilterChain filtroSeguridad(HttpSecurity http) throws Exception {
         http
             .cors(Customizer.withDefaults())
-            .csrf(csrf -> csrf.disable())                       
+            .csrf(csrf -> csrf.disable())                       // API sin sesiones, no usa cookies
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                
+                // Swagger siempre accesible
                 .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
-                
+                // Registro y login son públicos
                 .requestMatchers(HttpMethod.POST, "/api/usuarios", "/api/usuarios/login").permitAll()
-                
+                // Todo lo demás: solo el rol ADMIN
                 .anyRequest().hasRole("ADMIN"))
-            
+            // El token llega en el header "Authorization: Bearer <token>"
             .oauth2ResourceServer(oauth -> oauth.jwt(jwt -> jwt.jwtAuthenticationConverter(convertirRoles())));
         return http.build();
     }
 
-    
+    // Lee el rol desde el campo "rol" del token y lo convierte en ROLE_ADMIN, ROLE_CLIENTE, etc.
     private JwtAuthenticationConverter convertirRoles() {
         JwtGrantedAuthoritiesConverter roles = new JwtGrantedAuthoritiesConverter();
         roles.setAuthoritiesClaimName("rol");
@@ -55,14 +56,14 @@ public class SecurityConfig {
         return convertidor;
     }
 
-    
+    // Verifica la firma del token con la clave secreta compartida por los 4 microservicios.
     @Bean
     public JwtDecoder jwtDecoder(@Value("${jwt.secret}") String secreto) {
         SecretKey clave = new SecretKeySpec(secreto.getBytes(StandardCharsets.UTF_8), "HmacSHA256");
         return NimbusJwtDecoder.withSecretKey(clave).macAlgorithm(MacAlgorithm.HS256).build();
     }
 
-    
+    // Permite las peticiones desde React (Vite).
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
@@ -74,7 +75,7 @@ public class SecurityConfig {
         return fuente;
     }
 
-    
+    // Encriptador de claves (BCrypt): en la BD nunca se guarda la clave real.
     @Bean
     public org.springframework.security.crypto.password.PasswordEncoder passwordEncoder() {
         return new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder();

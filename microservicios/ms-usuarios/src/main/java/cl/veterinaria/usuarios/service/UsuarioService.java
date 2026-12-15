@@ -23,6 +23,7 @@ public class UsuarioService {
         this.jwtService = jwtService;
     }
 
+    // Registro público: siempre crea un Cliente (el admin puede cambiar el tipo después con PUT).
     public Usuario registrar(Usuario usuario) {
         validarClave(usuario.getClave());
         if (repository.findByCorreoIgnoreCase(usuario.getCorreo()).isPresent()) {

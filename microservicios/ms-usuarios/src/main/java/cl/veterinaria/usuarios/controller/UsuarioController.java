@@ -25,28 +25,28 @@ public class UsuarioController {
         this.service = service;
     }
 
-    // POST registro de un usuario nuevo.
+    // POST /api/usuarios -> registro de un usuario nuevo.
     @Operation(summary = "Registrar un usuario")
     @PostMapping
     public ResponseEntity<Usuario> registrar(@Valid @RequestBody Usuario usuario) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.registrar(usuario));
     }
 
-    // GET lista de usuarios.
+    // GET /api/usuarios -> lista de usuarios.
     @Operation(summary = "Listar los usuarios")
     @GetMapping
     public List<Usuario> listar() {
         return service.listar();
     }
 
-    // PUT actualiza los datos de un usuario.
+    // PUT /api/usuarios/{id} -> actualiza los datos de un usuario.
     @Operation(summary = "Actualizar un usuario")
     @PutMapping("/{id}")
     public Usuario actualizar(@PathVariable Long id, @Valid @RequestBody Usuario usuario) {
         return service.actualizar(id, usuario);
     }
 
-    // DELETE elimina un usuario.
+    // DELETE /api/usuarios/{id} -> elimina un usuario.
     @Operation(summary = "Eliminar un usuario")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
@@ -54,7 +54,7 @@ public class UsuarioController {
         return ResponseEntity.noContent().build();
     }
 
-    // POST inicio de sesión (401 si las credenciales no coinciden).
+    // POST /api/usuarios/login -> inicio de sesión (401 si las credenciales no coinciden).
     @Operation(summary = "Iniciar sesión: devuelve el token JWT (401 si las credenciales no coinciden)")
     @PostMapping("/login")
     public LoginResponse login(@RequestBody LoginRequest datos) {
