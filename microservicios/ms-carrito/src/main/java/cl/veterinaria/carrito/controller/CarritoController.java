@@ -18,7 +18,7 @@ import java.util.List;
 // El usuario siempre sale del token (jwt.getSubject() = correo), nunca de la petición.
 @Tag(name = "Carrito", description = "Carrito de compras de cada usuario")
 @RestController
-@RequestMapping("/api/carrito")
+@RequestMapping("/api/v1/carrito")
 @CrossOrigin(origins = "http://localhost:5173")
 public class CarritoController {
 

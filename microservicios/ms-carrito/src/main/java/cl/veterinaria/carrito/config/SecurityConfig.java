@@ -38,9 +38,9 @@ public class SecurityConfig {
                 // Swagger siempre accesible
                 .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                 // Rutas de administración del carrito: solo el rol ADMIN
-                .requestMatchers("/api/carrito/admin/**").hasRole("ADMIN")
-                // El resto: cualquier usuario con sesión iniciada (siempre sobre su propio carrito)
-                .anyRequest().authenticated())
+                .requestMatchers("/api/v1/carrito/admin/**").hasRole("ADMIN")
+                // El resto: clientes (y el administrador), siempre sobre su propio carrito
+                .anyRequest().hasAnyRole("CLIENTE", "ADMIN"))
             // El token llega en el header "Authorization: Bearer <token>"
             .oauth2ResourceServer(oauth -> oauth.jwt(jwt -> jwt.jwtAuthenticationConverter(convertirRoles())));
         return http.build();

@@ -23,11 +23,11 @@ public class InventarioClient {
     }
 
     public ProductoInventario medicamento(String codigo) {
-        return pedir("/api/medicamentos/{codigo}", codigo);
+        return pedir("/api/v1/medicamentos/{codigo}", codigo);
     }
 
     public ProductoInventario servicio(String codigo) {
-        return pedir("/api/servicios/{codigo}", codigo);
+        return pedir("/api/v1/servicios/{codigo}", codigo);
     }
 
     private ProductoInventario pedir(String ruta, String codigo) {
